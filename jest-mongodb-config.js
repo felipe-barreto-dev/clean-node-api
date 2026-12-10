@@ -1,10 +1,10 @@
 module.exports = {
   mongodbMemoryServerOptions: {
     binary: {
-      version: '4.0.3',
+      version: '5.0.0',
       skipMD5: true,
     },
-    autoStart: false,
+    autoStart: true,
     instance: {},
   },
 };

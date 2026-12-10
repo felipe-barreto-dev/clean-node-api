@@ -8,8 +8,10 @@ export const MongoHelper = {
     this.client = await MongoClient.connect(uri)
   },
   async disconnect () {
-    await this.client.close()
-    this.client = null
+    if (this.client) {
+      await this.client.close()
+      this.client = null
+    }
   },
   async getCollection (name: string): Promise<Collection> {
     return this.client.db().collection(name)
